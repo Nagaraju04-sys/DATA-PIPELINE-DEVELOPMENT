@@ -1,0 +1,26 @@
+import pandas as pd
+from datetime import datetime
+
+data = {
+    "id": [1, 2, 3, 4, 5],
+    "name": ["Alice", "Bob", "Charlie", "David", "Eve"],
+    "department": ["IT", "HR", "Finance", "IT", "Marketing"],
+    "salary_monthly": [5000, 4500, 6000, 5500, 4800],
+    "joining_date": ["2022-01-15", "2021-11-01", "2020-05-20", "2022-07-10", "2023-03-05"]
+}
+
+df = pd.DataFrame(data)
+
+print("=== Original Data ===")
+print(df, "\n")
+
+df = df.dropna()
+df['salary_monthly'] = pd.to_numeric(df['salary_monthly'], errors='coerce')
+df = df.dropna(subset=['salary_monthly'])
+
+df['salary_yearly'] = df['salary_monthly'] * 12
+df['joining_date'] = pd.to_datetime(df['joining_date'])
+df['experience_years'] = (datetime.now() - df['joining_date']).dt.days // 365
+
+print("=== Processed Data ===")
+print(df.to_string(index=False))
